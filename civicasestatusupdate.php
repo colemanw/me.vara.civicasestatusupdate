@@ -5,7 +5,7 @@ require_once 'civicasestatusupdate.civix.php';
 function civicasestatusupdate_civicrm_alterContent( &$content, $context, $tplName, &$object ) {
 	if($context == "page"){
 if(($tplName == "CRM\Case\Page\DashBoard.tpl")||($tplName == "CRM/Case/Page/DashBoard.tpl")){
-			$content = str_replace('</td><td class="crm-case-case_type">','&nbsp;&nbsp;<a class="action-item crm-hover-button" href="index.php?q=civicrm/civicasestatusupdate?cid=203&amp;caseid=1&amp;action=update&amp;id=777" title="Edit activity"><i class="crm-i fa-pencil"></i></a></td><td class="crm-case-case_type">',$content);
+			$content = str_replace('</td><td class="crm-case-case_type">','&nbsp;&nbsp;<a class="action-item crm-hover-button" href="index.php?q=civicrm/civicasestatusupdate?cid=203&amp;caseid=1&amp;action=update&amp;id=777" title="Edit activity"><i class="crm-i fa-pencil" role="img" aria-hidden="true"></i></a></td><td class="crm-case-case_type">',$content);
 		}
 	}		
 }
