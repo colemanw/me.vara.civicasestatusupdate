@@ -16,13 +16,13 @@ class CRM_Civicasestatusupdate_Form_CivicaseStatusUpdate extends CRM_Core_Form {
       $this->getStatusOptions($this->get('caseid')) 
     );
 
-    $this->addButtons(array(
-      array(
+    $this->addButtons([
+      [
         'type' => 'submit',
         'name' => ts('Submit'),
         'isDefault' => TRUE,
-      ),
-    ));
+      ],
+    ]);
 	
     $this->assign('elementNames', $this->getRenderableElementNames());
   }
@@ -31,29 +31,29 @@ class CRM_Civicasestatusupdate_Form_CivicaseStatusUpdate extends CRM_Core_Form {
     $values = $this->exportValues();
 
     $statusOptions = $this->getStatusOptions();
-    $case = civicrm_api3('Case', 'getsingle', array('id' => $this->get('caseid'), 'return' => 'status_id'));
+    $case = civicrm_api3('Case', 'getsingle', ['id' => $this->get('caseid'), 'return' => 'status_id']);
 
-    $message = ts('Case status changed from %1 to %2', array(
+    $message = ts('Case status changed from %1 to %2', [
       1 => $statusOptions[$case['case_type_id']],
-      2 => $statusOptions[$values['case_status']])
+      2 => $statusOptions[$values['case_status']]]
     );
 
-    civicrm_api3('Case', 'create', array('id' => $this->get('caseid'), 'status_id' => $values['case_status']));
-    civicrm_api3('Activity', 'create', array(
+    civicrm_api3('Case', 'create', ['id' => $this->get('caseid'), 'status_id' => $values['case_status']]);
+    civicrm_api3('Activity', 'create', [
       'case_id' => $this->get('caseid'),
       'activity_type_id' => 'Change Case Status',
       'status_id' => 'Completed',
       'subject' => $message,
-    ));
+    ]);
 
     CRM_Core_Session::setStatus($message, ts('Saved'), 'success');
   }
 
   public function getStatusOptions($caseId = NULL) {
-    $params = array('field' => 'status_id');
+    $params = ['field' => 'status_id'];
     if ($caseId) {
       // Pass case type to getoptions api so appropriate options are returned
-      $case = civicrm_api3('Case', 'getsingle', array('id' => $caseId, 'return' => 'case_type_id'));
+      $case = civicrm_api3('Case', 'getsingle', ['id' => $caseId, 'return' => 'case_type_id']);
       $params['case_type_id'] = $case['case_type_id'];
     }
     $result = civicrm_api3('Case', 'getoptions', $params);
@@ -70,7 +70,7 @@ class CRM_Civicasestatusupdate_Form_CivicaseStatusUpdate extends CRM_Core_Form {
     // auto-rendered in the loop -- such as "qfKey" and "buttons".  These
     // items don't have labels.  We'll identify renderable by filtering on
     // the 'label'.
-    $elementNames = array();
+    $elementNames = [];
     foreach ($this->_elements as $element) {
       /** @var HTML_QuickForm_Element $element */
       $label = $element->getLabel();
